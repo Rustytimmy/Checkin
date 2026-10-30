@@ -21,4 +21,4 @@ jobs:
           CALLDATA: ${{ secrets.CALLDATA }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          RANDOM_DELAY_MINUTES: "45"
+          RANDOM_DELAY_MINUTES: "0"
