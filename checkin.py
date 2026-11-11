@@ -1,9 +1,3 @@
-"""
-4Dlabs daily check-in bot (BNB Chain).
-Run once per day (see Task Scheduler steps). Each run sends ONE check-in
-transaction. If you've already checked in, the call would revert, so the
-script skips it and sends nothing (no gas wasted).
-"""
 import os
 import random
 import sys
@@ -17,13 +11,13 @@ load_dotenv()
 RPC_URL = os.getenv("RPC_URL", "https://bsc-dataseed.binance.org/")
 PRIVATE_KEY = os.getenv("PRIVATE_KEY")
 CONTRACT = "0x654612a216517bdbba8356ff9462944ac5165fdc"
-CALLDATA = os.getenv("CALLDATA")  # raw "Input Data" hex from a past check-in
-TG_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")  # optional
-TG_CHAT = os.getenv("TELEGRAM_CHAT_ID")  # optional
-WA_TOKEN = os.getenv("WHATSAPP_TOKEN")  # optional (Meta Cloud API)
+CALLDATA = os.getenv("CALLDATA")  
+TG_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN") 
+TG_CHAT = os.getenv("TELEGRAM_CHAT_ID")  
+WA_TOKEN = os.getenv("WHATSAPP_TOKEN")  
 WA_PHONE_ID = os.getenv("WHATSAPP_PHONE_NUMBER_ID")
-WA_TO = os.getenv("WHATSAPP_TO")  # your number, digits only, e.g. 2348012345678
-WA_TEMPLATE = os.getenv("WHATSAPP_TEMPLATE")  # approved template name (1 variable)
+WA_TO = os.getenv("WHATSAPP_TO")  
+WA_TEMPLATE = os.getenv("WHATSAPP_TEMPLATE") 
 
 
 def whatsapp(msg: str) -> None:
@@ -46,8 +40,7 @@ def whatsapp(msg: str) -> None:
             },
         }
     else:
-        # Plain text only works if you messaged the business number in the last 24h
-        body = {
+        body 
             "messaging_product": "whatsapp",
             "to": WA_TO,
             "type": "text",
